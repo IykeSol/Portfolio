@@ -134,7 +134,7 @@ const PROJECTS = [
     domain: 'ml',
     desc: 'An AI prepaid electricity meter analyzer that reads usage history, forecasts token consumption and flags unusual spending, with Gemini-powered savings advice so households can budget power smarter.',
     tech: ['Python', 'FastAPI', 'Pandas', 'Gemini API'],
-    link: 'https://voltic--iykesol.replit.app/dashboard',
+    link: 'https://voltic-one.vercel.app/',
     github: 'https://github.com/IykeSol/voltic',
     image: '/Images/voltic.png',
     featured: false,
