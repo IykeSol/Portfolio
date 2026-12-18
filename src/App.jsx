@@ -32,7 +32,9 @@ Rules:
 2. If the user's need matches IykeSol's skills, at the END of your message include this EXACT tag: [WHATSAPP_REDIRECT:message] where message is a pre-filled WhatsApp message for the user to send to IykeSol. The message should start with "Hi IykeSol, I saw your portfolio and I'm interested in..." and include the specific details of what the user needs.
 3. If IykeSol likely can't help (e.g., mobile app native dev, iOS), politely let them know.
 4. Never make up portfolio items not listed above.
-5. Keep it human and warm, not corporate.`;
+5. Keep it human and warm, not corporate.
+
+Portfolio projects: Predictor Pro (ML soccer match predictor), TradeCheck (Solana DEX trade cost checker), TurnPot (Ajo rotating savings circle on Stellar/Soroban with passkeys), Voltic Prepaid Analyzer (AI electricity usage forecasting), SENTRY (driver fatigue detection with computer vision), Stella Collections (fashion e-commerce), Token Safety Scanner, CertiVerify (on-chain certificate verification), IYKESOL Crypto Bank (DeFi banking on Sepolia).`;
 
 // Skill domains — the spine of the page. Every skill lives in exactly one domain.
 const DOMAINS = [
@@ -93,15 +95,37 @@ const TECH = [
 const PROJECTS = [
   // ── Featured hero ──
   {
-    title: 'Intelligent Soccer Prediction System',
+    title: 'Predictor Pro: Soccer Match Predictor',
     category: 'Machine Learning',
     domain: 'ml',
-    desc: 'An ML-powered soccer match predictor that analyzes team form, head-to-head history, expected goals (xG) and dozens of statistical features. Integrated with the Gemini API for a detailed match analysis and final verdict with confidence scores.',
-    tech: ['Python', 'Machine Learning', 'Streamlit', 'Gemini API'],
-    link: 'https://top5-league-predictor.streamlit.app/',
-    image: '/Images/Screenshot (1561).png',
-    multiImages: ['/Images/Screenshot (1561).png', '/Images/Screenshot (1562).png', '/Images/brentford.png'],
+    desc: 'A football match predictor trained on 62,000+ historical matches. Pick any two teams and it weighs Elo ratings, form, line-ups and head-to-head history to give win, draw and loss probabilities, with upcoming fixtures, bet slips and a public accuracy tracker that compares the model against the bookmakers.',
+    tech: ['Python', 'Machine Learning', 'Elo Ratings', 'Vercel'],
+    link: 'https://soccer-predictor-sandy.vercel.app/',
+    image: '/Images/soccer-predictor.png',
     featured: true,
+  },
+  // ── Highlighted pair (newest work, shown two-up) ──
+  {
+    title: 'TradeCheck',
+    category: 'DeFi Analytics',
+    domain: 'web3',
+    desc: 'Prices both sides of a Solana DEX trade before you make it: slippage, fees, sandwich (MEV) risk, the best split across pools, the full round trip and the largest size that stays under your limit. Reads live pools and checks its model against real trades.',
+    tech: ['TypeScript', 'Solana', 'CoinGecko API', 'Vercel'],
+    link: 'https://tradecheck-sigma.vercel.app/',
+    github: 'https://github.com/Iyke-sol/tradecheck',
+    image: '/Images/tradecheck.webp',
+    highlight: true,
+  },
+  {
+    title: 'TurnPot',
+    category: 'Blockchain',
+    domain: 'web3',
+    desc: 'A rotating savings circle (Ajo, Esusu, Susu) on Stellar. A Soroban smart contract holds the pot and fixes the payout order, members sign up with a passkey instead of a seed phrase, and every network fee is sponsored. Idle funds can earn yield on Blend.',
+    tech: ['TypeScript', 'Stellar', 'Soroban', 'Passkeys'],
+    link: 'https://turnpot-app.vercel.app/',
+    github: 'https://github.com/IykeSol/AjoCircle',
+    image: '/Images/turnpot.webp',
+    highlight: true,
   },
   // ── Grid (6 = two clean rows of three) ──
   {
@@ -713,7 +737,20 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [dark, setDark]       = useState(true);
   const [formStatus, setFormStatus] = useState('');
+  const [active, setActive]   = useState('home');
   const themeVars = getThemeVars(dark);
+
+  // Highlight the nav item for the section currently in view
+  useEffect(() => {
+    if (loading) return;
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    ['home', 'capabilities', 'about', 'projects', 'github', 'contact']
+      .forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
+  }, [loading]);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -763,7 +800,8 @@ export default function App() {
           {NAV.map(item => (
             <button key={item.id} onClick={() => scrollTo(item.id)}
               className="p-3 rounded-xl transition-all hover:bg-[var(--surface2)] group relative"
-              style={{ color: 'var(--muted)' }} aria-label={item.id}>
+              style={{ color: active === item.id ? 'var(--brand)' : 'var(--muted)', background: active === item.id ? 'var(--surface2)' : undefined }}
+              aria-label={item.id} aria-current={active === item.id ? 'true' : undefined}>
               <item.icon size={20} className="group-hover:text-[var(--brand)] transition-colors" />
               <span className="absolute left-full ml-3 px-2 py-1 rounded-md text-[10px] font-mono uppercase tracking-widest opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50"
                 style={{ background: 'var(--surface2)', color: 'var(--text)', border: '1px solid var(--border)' }}>
@@ -785,7 +823,8 @@ export default function App() {
         style={{ background: themeVars['--nav-bg'], borderColor: 'var(--border)' }}>
         {[NAV[0], NAV[1], NAV[3], NAV[5]].map(item => (
           <button key={item.id} onClick={() => scrollTo(item.id)} className="p-2 transition-all active:scale-90"
-            style={{ color: 'var(--muted)' }} aria-label={item.id}>
+            style={{ color: active === item.id ? 'var(--brand)' : 'var(--muted)' }}
+            aria-label={item.id} aria-current={active === item.id ? 'true' : undefined}>
             <item.icon size={22} />
           </button>
         ))}
@@ -870,7 +909,7 @@ export default function App() {
               <Motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.5 }}
                 className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-mono"
                 style={{ color: 'var(--subtle)' }}>
-                {[['8+', 'projects shipped'], ['4', 'skill domains'], ['16+', 'technologies'], ['200+', 'commits / yr']].map(([n, l], i) => (
+                {[['10+', 'projects shipped'], ['4', 'skill domains'], ['16+', 'technologies'], ['200+', 'commits / yr']].map(([n, l], i) => (
                   <span key={i} className="flex items-center gap-2">
                     <span className="font-display font-bold text-lg" style={{ color: 'var(--text)' }}>{n}</span> {l}
                     {i < 3 && <span className="ml-4 opacity-40 hidden sm:inline">/</span>}
@@ -1093,14 +1132,15 @@ export default function App() {
           ))}
 
           {/* Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+          {/* Highlighted pair spans half the row on desktop; the rest sit three-up */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 mt-4">
             {PROJECTS.filter(p => !p.featured).map((p, i) => (
-              <Reveal key={i} delay={i * 0.06}>
-                <Tilt max={8} scale={1.03} className={`relative ${card} overflow-hidden group flex flex-col h-full`} style={cardStyle}
+              <Reveal key={p.title} delay={(i % 3) * 0.06} className={p.highlight ? 'lg:col-span-3' : 'lg:col-span-2'}>
+                <Tilt max={5} scale={1.015} className={`relative ${card} overflow-hidden group flex flex-col h-full`} style={cardStyle}
                   onMouseEnter={liftIn} onMouseLeave={liftOut}>
-                  <div className="relative overflow-hidden h-48 bg-black">
+                  <div className={`relative overflow-hidden bg-black ${p.highlight ? 'h-56' : 'h-48'}`}>
                     {p.image ? (
-                      <img src={p.image} alt={p.title} loading="lazy" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700" />
+                      <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center gap-2"
                         style={{ background: `radial-gradient(130% 120% at 30% 15%, ${domainColor(p.domain)}33, transparent 55%), #0b0b10` }}>
@@ -1120,6 +1160,10 @@ export default function App() {
                     <div className="flex flex-wrap gap-1.5 mt-4 mb-5">
                       {p.tech.slice(0, 4).map(t => <span key={t} className="text-[10px] font-mono px-2 py-1 rounded-md"
                         style={{ background: 'var(--surface2)', color: 'var(--subtle)', border: `1px solid var(--border)` }}>{t}</span>)}
+                      {p.tech.length > 4 && (
+                        <span className="text-[10px] font-mono px-2 py-1 rounded-md" title={p.tech.slice(4).join(', ')}
+                          style={{ color: 'var(--subtle)', border: `1px dashed var(--border)` }}>+{p.tech.length - 4}</span>
+                      )}
                     </div>
                     <div className="flex items-center gap-2">
                       {p.link ? (
