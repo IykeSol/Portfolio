@@ -145,7 +145,7 @@ const PROJECTS = [
     domain: 'ml',
     desc: 'A real-time driver fatigue and drowsiness detector built with computer vision. It watches eye and head cues from a live camera feed and raises an alert the moment focus slips.',
     tech: ['Python', 'OpenCV', 'TensorFlow', 'Computer Vision'],
-    link: 'https://iykekaey-sentry.hf.space/',
+    link: 'https://sentry-eight-smoky.vercel.app/',
     image: '/Images/sentry.png',
     featured: false,
   },
