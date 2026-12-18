@@ -34,7 +34,7 @@ Rules:
 4. Never make up portfolio items not listed above.
 5. Keep it human and warm, not corporate.
 
-Portfolio projects: Predictor Pro (ML soccer match predictor), TradeCheck (Solana DEX trade cost checker), TurnPot (Ajo rotating savings circle on Stellar/Soroban with passkeys), Voltic Prepaid Analyzer (AI electricity usage forecasting), SENTRY (driver fatigue detection with computer vision), Stella Collections (fashion e-commerce), Token Safety Scanner, CertiVerify (on-chain certificate verification), IYKESOL Crypto Bank (DeFi banking on Sepolia).`;
+Portfolio projects: Predictor Pro (ML soccer match predictor), TradeCheck (Solana DEX trade cost checker), TurnPot (Ajo rotating savings circle on Stellar/Soroban with passkeys), Voltic Prepaid Analyzer (AI electricity usage forecasting), SENTRY (driver fatigue detection with computer vision), Stella Collections (fashion e-commerce), Token Safety Scanner and CertiVerify (on-chain certificate verification).`;
 
 // Skill domains — the spine of the page. Every skill lives in exactly one domain.
 const DOMAINS = [
@@ -127,7 +127,7 @@ const PROJECTS = [
     image: '/Images/turnpot.webp',
     highlight: true,
   },
-  // ── Grid (6 = two clean rows of three) ──
+  // ── Grid (three-up on desktop) ──
   {
     title: 'Voltic Prepaid Analyzer',
     category: 'Machine Learning',
@@ -177,16 +177,6 @@ const PROJECTS = [
     tech: ['JavaScript', 'Tailwind CSS', 'Web3.js', 'Solidity', 'MetaMask'],
     link: 'https://certi-verify.pages.dev/',
     image: '/Images/Screenshot (1569).png',
-    featured: false,
-  },
-  {
-    title: 'IYKESOL Crypto Bank',
-    category: 'DeFi',
-    domain: 'web3',
-    desc: 'A full decentralized crypto banking platform on Ethereum Sepolia with a custom ERC-20 token (2% burn on every transfer), dual authentication, real-time tracking, an admin dashboard and a loan system.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Solidity', 'Web3.js', 'MetaMask'],
-    link: 'https://iykesol-crypto-bank.vercel.app/',
-    image: '/Images/Screenshot (2479).png',
     featured: false,
   },
 ];
@@ -629,15 +619,16 @@ const Typewriter = ({ strings }) => {
 
   useEffect(() => {
     const cur = strings[idx % strings.length];
-    const t = setTimeout(() => {
-      if (!del) {
-        setText(cur.slice(0, text.length + 1));
-        if (text.length + 1 === cur.length) setTimeout(() => setDel(true), 1800);
-      } else {
-        setText(cur.slice(0, text.length - 1));
-        if (text.length === 0) { setDel(false); setIdx(i => i + 1); }
-      }
-    }, del ? 40 : 80);
+    let t;
+    if (!del && text === cur) {
+      // Fully typed: hold, then start deleting
+      t = setTimeout(() => setDel(true), 1800);
+    } else if (del && text === '') {
+      // Fully deleted: move on to the next string
+      t = setTimeout(() => { setDel(false); setIdx(i => i + 1); }, 300);
+    } else {
+      t = setTimeout(() => setText(del ? text.slice(0, -1) : cur.slice(0, text.length + 1)), del ? 40 : 80);
+    }
     return () => clearTimeout(t);
   }, [text, del, idx, strings]);
 

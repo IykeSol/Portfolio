@@ -19,10 +19,9 @@ This portfolio is built with modern web technologies, focusing on smooth animati
 ## 🌟 Featured Projects
 
 1.  **Intelligent Soccer Prediction System**: ML-powered match analysis integrated with Gemini API.
-2.  **IYKESOL Crypto Bank**: Decentralized banking platform on Ethereum Sepolia.
-3.  **Stella Collections**: Premium contemporary fashion e-commerce store.
-4.  **Token Safety Scanner**: Crypto token security analysis across multiple chains.
-5.  **TribeChat**: Decentralized SocialFi platform.
+2.  **Stella Collections**: Premium contemporary fashion e-commerce store.
+3.  **Token Safety Scanner**: Crypto token security analysis across multiple chains.
+4.  **TribeChat**: Decentralized SocialFi platform.
 
 
 ## 📄 License
