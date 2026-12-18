@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      // iOS Safari ignores user-scalable=no, so block pinch and double-tap zoom here
+      ["gesturestart", "gesturechange", "gestureend"].forEach(function (e) {
+        document.addEventListener(e, function (ev) { ev.preventDefault(); }, { passive: false });
+      });
+      document.addEventListener("touchmove", function (ev) { if (ev.touches.length > 1) ev.preventDefault(); }, { passive: false });
+    </script>
 
     <!-- SEO Meta Tags -->
     <title>Kalu Ikechukwu | Full Stack & Blockchain Engineer | Portfolio</title>
